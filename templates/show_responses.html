@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Content Options{% endblock %}
+{% block content %}
+  <h2>Content Options — {{ template_name }}</h2>
+
+  <div class="responses-container">
+    {% for res in responses %}
+      <div class="content-box">
+        <div class="card-content">{{ res }}</div>
+        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+      </div>
+    {% endfor %}
+  </div>
+
+  <br>
+  <a href="{{ url_for('generate_content') }}" class="btn-main">← Generate Again</a>
+
+  <script>
+    function copyToClipboard(btn) {
+      const text = btn.parentElement.querySelector('.card-content').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.innerText = "✅ Copied!";
+        setTimeout(() => btn.innerText = "📋 Copy", 1500);
+      });
+    }
+  </script>
+{% endblock %}

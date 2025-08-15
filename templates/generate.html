@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Generate Content - Step 1{% endblock %}
+{% block content %}
+  
+  <div class="center-form">
+    <h2>Step 1: Enter Content Details</h2>
+    <form method="POST">
+      <label>Keywords / Outline:</label>
+      <input type="text" name="keywords" required>
+
+      <label>Writing Style:</label>
+      <input type="text" name="style" required placeholder="e.g. informative, persuasive, casual">
+
+      <label>Tone:</label>
+      <input type="text" name="tone" required placeholder="e.g. friendly, formal, witty">
+
+      <label>Your Description/Guidance:</label>
+      <textarea name="user_description" rows="3" placeholder="Optional: Explain your approach, ideas, or preferences"></textarea>
+
+      <button class="btn-main" type="submit">Next: Choose Template</button>
+    </form>
+  </div>
+{% endblock %}

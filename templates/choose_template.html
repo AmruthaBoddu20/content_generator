@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Choose Template - Step 2{% endblock %}
+{% block content %}
+  <h2>Step 2: Select a Template</h2>
+  <form method="POST">
+    <div class="responses-container">
+      {% for tmpl in template_list %}
+      <label style="width: 260px; margin-bottom: 15px; display:inline-block;">
+        <input type="radio" name="template_choice" value="{{ tmpl.name }}" required>
+        <b>{{ tmpl.name }}</b>
+        <div style="font-size:0.95em; margin:6px 0 2px 0; color:#425c88;">{{ tmpl.body }}</div>
+      </label>
+      {% endfor %}
+    </div>
+    <br>
+    <button class="btn-main" type="submit">Generate Content</button>
+  </form>
+{% endblock %}

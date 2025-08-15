@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+  <h2>Your Generation History</h2>
+  {% if histories %}
+    {% for item in histories %}
+      <div class="card-history" style="margin-bottom:20px;">
+        <b>Prompt:</b> {{ item.prompt }}
+        <br><b>Result:</b>
+        <pre style="white-space: pre-wrap;">{{ item.result_text }}</pre>
+        <small>{{ item.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>You have not generated any content yet.</p>
+  {% endif %}
+{% endblock %}

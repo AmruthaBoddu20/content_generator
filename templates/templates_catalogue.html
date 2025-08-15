@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Templates Catalogue{% endblock %}
+{% block content %}
+  <h2>Templates Catalogue</h2>
+  <div>
+    {% for tmpl in template_list %}
+      <div class="card-history">
+        <b>{{ tmpl.name }}</b><br>
+        <pre>{{ tmpl.body }}</pre>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Generate Content{% endblock %}
+{% block content %}
+  <h2>Smart Content Generator</h2>
+  <form method="POST">
+    <label>Choose Mode:</label>
+    <select name="mode" id="mode" onchange="toggleTemplateFields()">
+      <option value="generate_with_templates">Content Generation + Template</option>
+      <option value="templates_only">Templates Only</option>
+    </select>
+
+    <label>Select Template:</label>
+    <select name="template_choice" id="template_choice" required>
+      {% for tmpl in template_list %}
+        <option value="{{ tmpl.name }}">{{ tmpl.name }}</option>
+      {% endfor %}
+    </select>
+    <div class="template-body" id="templateBody">
+        <!-- Populated by JS for live preview -->
+    </div>
+    
+    <label>Keywords / Outline:</label>
+    <input type="text" name="keywords" id="keywords">
+
+    <label>Writing Style:</label>
+    <input type="text" name="style" required placeholder="e.g. informative, persuasive, casual">
+
+    <label>Tone:</label>
+    <input type="text" name="tone" required placeholder="e.g. friendly, formal, witty">
+
+    <label>Custom Description / Ideology (optional):</label>
+    <textarea name="user_description" rows="3" placeholder="Describe your approach, focus, or any extra guidelines"></textarea>
+
+    <button type="submit">Generate</button>
+  </form>
+
+  {% if responses %}
+    <hr>
+    <h3>Generated Options:</h3>
+    <div class="responses-container">
+      {% for res in responses %}
+        <div class="card-history">
+          <textarea rows="8" style="width:100%;">{{ res }}</textarea>
+          <button onclick="copyToClipboard(this.previousElementSibling)">Choose This</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <script>
+  // Show/hide fields based on mode
+  function toggleTemplateFields() {
+    const mode = document.getElementById('mode').value;
+    document.getElementById('keywords').disabled = (mode === 'templates_only');
+  }
+  // Live template body preview
+  const templateSelect = document.getElementById('template_choice');
+  const templateBodyDiv = document.getElementById('templateBody');
+  const templates = {{ template_list|tojson |safe }};
+  templateSelect.addEventListener('change', function() {
+    const selected = templates.find(t => t.name === this.value);
+    templateBodyDiv.innerHTML = selected ? 
+      `<b>Template Preview:</b><pre>${selected.body}</pre>` : '';
+  });
+  // Clipboard copy
+  function copyToClipboard(textarea) {
+    textarea.select();
+    navigator.clipboard.writeText(textarea.value);
+    alert("Copied!");
+  }
+  </script>
+{% endblock %}
